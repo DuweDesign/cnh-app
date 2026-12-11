@@ -117,17 +117,6 @@ export class Ranking {
     () => this.authService.getUserRole() === USER_ROLES.CNH_MANAGEMENT
   );
 
-  /**
-   * Ab Montag, 14.12.2026 (00:00 Uhr) ist der Wettbewerb für Geschäftsführer beendet:
-   * Punkte/Rankings werden ausgeblendet und stattdessen ein Hinweistext gezeigt.
-   * (Serverseitig analog in fd-api: managementCompetitionEndedMiddleware)
-   */
-  private readonly managementCompetitionEnd = new Date(2026, 11, 14, 0, 0, 0);
-
-  readonly isCompetitionEndedForUser = computed(
-    () => this.isManagementUser() && Date.now() >= this.managementCompetitionEnd.getTime()
-  );
-
   readonly isSaleUser = computed(
     () => this.authService.getUserRole() === USER_ROLES.CNH_SALES
   );
@@ -341,12 +330,6 @@ export class Ranking {
     const user = this.currentUser();
 
     if (!competition || !user) {
-      return;
-    }
-
-    if (this.isCompetitionEndedForUser()) {
-      this.resetRankingState();
-      this.loading.set(false);
       return;
     }
 
