@@ -9,7 +9,9 @@
         <div class="page__center">
             <div class="ranking-table-wrapper">
 
-            @if (loading()) {
+            @if (isCompetitionEndedForUser()) {
+                <div class="ranking-state"><p>Der Wettbewerb ist beendet.</p></div>
+            } @else if (loading()) {
                 <div class="ranking-state"><p>Ranking wird geladen ...</p></div>
             } @else if (error()) {
                 <div class="ranking-state ranking-state--error"><p>{{ error() }}</p></div>
@@ -367,7 +369,7 @@
                     <img [src]="config.logoUrl" alt="Logo" />
                 </div>
 
-                @if (canShowManagementTopRankings() && config.key !== 'warehouse') {
+                @if (canShowManagementTopRankings() && config.key !== 'warehouse' && !isCompetitionEndedForUser()) {
                 <div class="part-score-card-wrapper">
                     @if (isManagementUser()) {
                     <div class="part-score-card">
