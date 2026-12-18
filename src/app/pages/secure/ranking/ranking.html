@@ -15,6 +15,10 @@
                 <div class="ranking-state ranking-state--error"><p>{{ error() }}</p></div>
             } @else {
 
+                @if (isManagementUser()) {
+                    <p class="ranking-notice">Dieser Stand ist vom 30.11.2026</p>
+                }
+
                 @if ((config.key === 'new-holland' || config.key === 'case-steyr') && isManagementSalesRankingVisible()) {
                     <!-- SALES: TOP10 -->
                     @if (canShowSalesRanking()) {
